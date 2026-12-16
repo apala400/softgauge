@@ -71,3 +71,17 @@ Key decisions for this project, in the order they were made. Each entry records 
 **Why:** A soft sensor is a gauge made of software. The name describes the job rather than one target, so it still fits if the project later predicts other quality variables or uses data from other plants.
 
 **Checked:** The name is free on PyPI. The WIPO Global Brand Database shows two earlier "SOFTGAUGE" marks in Nice class 9 (a US application that ended in 1995 and a Singapore registration that expired in 2005); neither is active. A translator check found no other meaning, and a Google search for "softgauge github" showed no project with this name on the first page.
+
+## 6. Line endings: LF everywhere
+*2026-12-16*
+
+**Decision:** A `.gitattributes` rule (`* text=auto eol=lf`) stores and checks out text files with LF line endings on every machine.
+
+**Why:** The project is developed on Windows but will run in Linux containers, where CRLF line endings can break scripts. A rule inside the repository applies the same way on every machine, regardless of local Git settings.
+
+## 7. Commit messages: Conventional Commits
+*2026-12-16*
+
+**Decision:** Commit messages follow the Conventional Commits specification: `<type>[optional scope]: <description>`, for example `feat(pipeline): …` or `fix(api): …`.
+
+**Why:** A consistent, structured history that is easy to scan, and that tools can read to generate changelogs.
