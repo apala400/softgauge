@@ -19,11 +19,12 @@ Key decisions for this project, in the order they were made. Each entry records 
 **Why**
 - Real plant data, not a simulation.
 - The data is messy (variables recorded at different rates, a column that can leak the target), so the data pipeline has real work to do.
-- Lab results arrive hours after the process measurements. This gives a realistic way to monitor the deployed model: compare each prediction with the lab value when it arrives.
+- Lab results arrive at least an hour after the process measurements. This gives a realistic way to monitor the deployed model: compare each prediction with the lab value when it arrives.
 
 **Trade-offs**
 - Weaker for research comparison than the Tennessee Eastman benchmark, since there is no standard train/test split.
 - The dataset is widely used on Kaggle. This project's contribution is the engineering around the model: pipeline, packaging, serving and monitoring.
+
 **Data source:** The original Kaggle upload (`edumagalhaes/quality-prediction-in-a-mining-process`, version 1: one CSV file, 183.77 MB), released by the uploader under CC0 1.0 (public domain dedication). A re-upload on Mendeley Data shows CC BY-NC 3.0; this project uses the original. The data itself is not stored in this repository.
 
 ## 2. Environment and package management: uv
