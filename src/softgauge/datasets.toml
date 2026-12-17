@@ -1,0 +1,11 @@
+# Datasets used by softgauge.
+# These values define WHICH data the project uses. Change them only through a reviewed commit.
+
+[raw]
+source = "kaggle"
+handle = "edumagalhaes/quality-prediction-in-a-mining-process"
+version = 1
+file_name = "MiningProcess_Flotation_Plant_Database.csv"
+# SHA-256 fingerprint of the file as first downloaded on 2026-12-16.
+sha256 = "ae0231a0bd2e14aac39cf978d81db6c71907a42aade19327816692c4e30cb956"
+licence = "CC0-1.0"

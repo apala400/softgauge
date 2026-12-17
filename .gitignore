@@ -8,3 +8,9 @@ wheels/
 
 # Virtual environments
 .venv
+
+# Data (downloaded by script, never committed)
+data/
+
+# Local settings for this machine (never committed)
+.env
