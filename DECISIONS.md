@@ -86,3 +86,25 @@ Key decisions for this project, in the order they were made. Each entry records 
 **Decision:** Commit messages follow the Conventional Commits specification: `<type>[optional scope]: <description>`, for example `feat(pipeline): …` or `fix(api): …`.
 
 **Why:** A consistent, structured history that is easy to scan, and that tools can read to generate changelogs.
+
+## 8. Configuration: dataset definitions in a file, machine settings from the environment
+*2026-12-17*
+
+**Options considered:** constants in code; searching parent folders for the project; settings from the environment and a local `.env` file via pydantic-settings
+
+**Decision**
+- What the data is (Kaggle handle, pinned version, file name, SHA-256 checksum, licence) lives in `src/softgauge/datasets.toml`, shipped inside the package.
+- Values that differ between machines (currently the data folder) are read with pydantic-settings from `SOFTGAUGE_`-prefixed environment variables, or from a local `.env` file that is not committed. `.env.example` documents them, and `--data-dir` overrides both.
+
+**Why:** Configuration stays separate from code. The data folder must be an absolute path, so a command never depends on the folder it is run from, and a missing setting stops with an error instead of a guessed default.
+
+**Trade-off:** One more dependency (pydantic-settings: 7 packages, about 9 MB installed). Commands run from a subfolder need `--data-dir` or the environment variable.
+
+## 9. Dependencies grouped by where they are needed
+*2026-12-17*
+
+**Decision:** Packages the project needs at run time go in `dependencies`. Packages needed only for specific tasks go in dependency groups: kagglehub (dataset download) is in the `data` group, which is installed by default for development (`default-groups`) and left out of images that only serve predictions.
+
+**Why:** Every dependency adds size, possible version conflicts and security exposure to deployed images. Before a dependency is added, its support for Python 3.13 on Windows and Linux, and the number and size of packages it brings, are checked.
+
+**Trade-off:** Group membership has to be kept correct. A module that imports a group-only package (such as `softgauge.data`) can't run in an install without that group.
